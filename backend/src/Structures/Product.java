@@ -1,8 +1,13 @@
-package edu.brown.cs.student.main.Structures;
+package Structures;
 
+import Recommender.bloomFilter.BFInsertable;
+import Recommender.bloomFilter.BloomFilter;
+
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.List;
 
-public class Product {
+public class Product implements BFInsertable {
   private int id;
   private String name;
   private String description;
@@ -13,6 +18,9 @@ public class Product {
   private List<String> pictureUrls;
   private String datePosted;
   private String status;
+
+  private BloomFilter bf;
+  private double xnorSimilarity;
 
   public Product(int id, String name, String description, Double price, List<String> tags,
                  String category, int sellerId, List<String> pictureUrls, String datePosted,
@@ -27,10 +35,6 @@ public class Product {
     this.pictureUrls = pictureUrls;
     this.datePosted = datePosted;
     this.status = status;
-  }
-
-  public int getId() {
-    return this.id;
   }
 
   public void setId(int id) {
@@ -107,5 +111,52 @@ public class Product {
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+  @Override
+  public List<String> getAttributes() {
+    List<String> attributes = new ArrayList<>();
+
+    attributes.add(this.name);
+
+    for (String tag : this.tags) {
+      attributes.add(tag);
+    }
+    return attributes;
+  }
+
+  @Override
+  public BloomFilter generateBF(double falsePositiveRate, int maxNum) {
+    BloomFilter filter = new BloomFilter();
+    filter.create(falsePositiveRate, maxNum);
+
+    //insert every attribute of the student into their bloom filter
+    for (String att : this.getAttributes()) {
+      try {
+        filter.add(att);
+      } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace();
+      }
+    }
+    this.bf = filter;
+    return filter;
+  }
+
+  @Override
+  public BloomFilter getBf() {
+    return this.bf;
+  }
+
+  @Override
+  public int getId() {
+    return this.id;
+  }
+
+  public void setXNORSimilarity(double similarity) {
+    this.xnorSimilarity = (double) similarity;
+  }
+
+  public double getXNORSimilarity() {
+    return (double) this.xnorSimilarity;
   }
 }

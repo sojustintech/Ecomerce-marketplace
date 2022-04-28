@@ -11,15 +11,15 @@ public class User {
   private String classYear;
   private List<Integer> listings;
   private List<Integer> referrals;
-  private List<Integer> wishingList;
+  private List<Integer> wishList;
   private List<Integer> likedItems;
-  private List<Integer> bookmarkedItems;
   private List<Integer> dislikedItems;
+  private List<Integer> purchasedItems;
 
   public User(int id, String userName, String actualName, String profilePicUrl, String email,
               String classYear, List<Integer> listings, List<Integer> referrals,
-              List<Integer> wishingList, List<Integer> likedItems, List<Integer> bookmarkedItems,
-              List<Integer> dislikedItems) {
+              List<Integer> wishList, List<Integer> likedItems, List<Integer> bookmarkedItems,
+              List<Integer> dislikedItems, List<Integer> purchasedItems) {
     this.id = id;
     this.userName = userName;
     this.actualName = actualName;
@@ -28,10 +28,10 @@ public class User {
     this.classYear = classYear;
     this.listings = listings;
     this.referrals = referrals;
-    this.wishingList = wishingList;
+    this.wishList = wishList;
     this.likedItems = likedItems;
-    this.bookmarkedItems = bookmarkedItems;
     this.dislikedItems = dislikedItems;
+    this.purchasedItems = purchasedItems;
   }
 
   public int getId() {
@@ -98,12 +98,12 @@ public class User {
     this.referrals = referrals;
   }
 
-  public List<Integer> getWishingList() {
-    return this.wishingList;
+  public List<Integer> getWishList() {
+    return this.wishList;
   }
 
-  public void setWishingList(List<Integer> wishingList) {
-    this.wishingList = wishingList;
+  public void setWishList(List<Integer> wishList) {
+    this.wishList = wishList;
   }
 
   public List<Integer> getLikedItems() {
@@ -114,19 +114,19 @@ public class User {
     this.likedItems = likedItems;
   }
 
-  public List<Integer> getBookmarkedItems() {
-    return this.bookmarkedItems;
-  }
-
-  public void setBookmarkedItems(List<Integer> bookmarkedItems) {
-    this.bookmarkedItems = bookmarkedItems;
-  }
-
   public List<Integer> getDislikedItems() {
     return this.dislikedItems;
   }
 
   public void setDislikedItems(List<Integer> dislikedItems) {
     this.dislikedItems = dislikedItems;
+  }
+
+  public void setPurchasedItems(List<Integer> purchasedItems) {
+    this.purchasedItems = purchasedItems;
+  }
+
+  public List<Integer> getPurchasedItems() {
+    return this.purchasedItems;
   }
 }
